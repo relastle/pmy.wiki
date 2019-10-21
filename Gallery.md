@@ -4,7 +4,7 @@ Template is [here](https://github.com/relastle/pmy/wiki/Gallery-template).
 
 ---
 
-## Git completion (using [zsh-capture-completion](https://github.com/Valodim/zsh-capture-completion)
+## Git completion (using [zsh-capture-completion](https://github.com/Valodim/zsh-capture-completion) )
 
 If you want to use zsh's completion candidates as fzf source directly,
 using https://github.com/Valodim/zsh-capture-completion is very reasonable.
