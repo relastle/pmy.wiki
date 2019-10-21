@@ -1,8 +1,8 @@
-# GIF (demonstration)
+### GIF (demonstration)
 
 GIf here
 
-# JSON rule
+### JSON rule
 
 ```json
 {
@@ -10,12 +10,12 @@ GIf here
 }
 ```
 
-# YML rule
+### YML rule
 
 ```yml (Optional)
 ```
 
-# Snippet file (if necessary)
+### Snippet file (if necessary)
 
 ```txt
 ```
