@@ -1,5 +1,9 @@
 # Gallery of pmy's application
 
+Template is [here](https://github.com/relastle/pmy/wiki/Gallery-template).
+
+---
+
 ## git checkout/co
 
 ### GIF (demonstration)
