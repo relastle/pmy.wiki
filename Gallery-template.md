@@ -6,6 +6,11 @@ Description of the rule here.
 
 GIf here
 
+### Requirements
+
+-  hoge
+
+
 ### JSON rule
 
 ```json

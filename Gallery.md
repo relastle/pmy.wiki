@@ -4,11 +4,61 @@ Template is [here](https://github.com/relastle/pmy/wiki/Gallery-template).
 
 ---
 
+## Git completion (using [zsh-capture-completion](https://github.com/Valodim/zsh-capture-completion)
+
+If you want to use zsh's completion candidates as fzf source directly,
+using https://github.com/Valodim/zsh-capture-completion is very reasonable.
+
+### GIF (demonstration)
+
+![git global](./images/pmy_git_global_demo.gif)
+
+### Requirements
+
+-  `capture.zsh` executable in your `$PATH`
+
+
+### JSON rule
+
+```json
+[
+  {
+    "regexpLeft": "(?P<body>^git.*) $",
+    "cmdGroups": [
+      {
+        "tag": "",
+        "stmt": "capture.zsh '<body> ' | sed 's/\r//g'",
+        "after": "awk '{print $1}'"
+      }
+    ],
+    "fuzzyFinderCmd": "fzf -0 -1 --ansi -n 1",
+    "bufferLeft": "<body> ",
+    "bufferRight": "[]"
+  },
+  {
+    "regexpLeft": "(?P<body>^git.*) -{1,2}$",
+    "cmdGroups": [
+      {
+        "tag": "",
+        "stmt": "capture.zsh '<body> -' | sed 's/\r//g'",
+        "after": "awk '{print $1}'"
+      }
+    ],
+    "bufferLeft": "<body> ",
+    "bufferRight": "[]"
+  }
+]
+```
+
 ## git checkout/co
 
 ### GIF (demonstration)
 
 ![git co](./images/pmy_git_co_demo.gif)
+
+### Requirements
+
+-  taggo (https://github.com/relastle/taggo)
 
 ### JSON rule
 
@@ -44,6 +94,10 @@ Template is [here](https://github.com/relastle/pmy/wiki/Gallery-template).
 
 ![git cp](./images/pmy_git_cp_demo.gif)
 
+### Requirements
+
+-  taggo (https://github.com/relastle/taggo)
+
 ### JSON rule
 
 ```json
@@ -63,7 +117,11 @@ Template is [here](https://github.com/relastle/pmy/wiki/Gallery-template).
 
 ## git subcommand completion
 
-completion of git subcommand (with its description shown)
+completion of git subcommand (with its description shown).
+
+NOTE: In almost all cases, your need is accomplished by `capture.zsh`.
+However, you sometimes need to prepare arbitrary snippet for completion.
+In this example, git subcommand and its description is provided by a snippet.
 
 ### GIF (demonstration)
 
@@ -88,6 +146,8 @@ completion of git subcommand (with its description shown)
 ```
 
 ### Snippet file (if necessary)
+
+save below as `git_sub_pmy_snippet.txt` under your `$PMY_SNIPPET_PATH`.
 
 ```txt
 clone      Clone a repository into a new directory
