@@ -1,3 +1,3 @@
 Welcome to the pmy wiki!
 
-[Gallery](./Gallery.md)
+[Gallery](https://github.com/relastle/pmy/wiki/Gallery)
