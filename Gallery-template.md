@@ -1,3 +1,7 @@
+## Rule title
+
+Description of the rule here.
+
 ### GIF (demonstration)
 
 GIf here
