@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Gallery of pmy's application](#gallery-of-pmys-application)
+  - [Git completion (using zsh-capture-completion )](#git-completion-using-zsh-capture-completion-)
+  - [Most command completion using zsh-capture-completion](#most-command-completion-using-zsh-capture-completion)
+  - [git checkout/co](#git-checkoutco)
+  - [git cherry-pick/cp](#git-cherry-pickcp)
+  - [git subcommand completion](#git-subcommand-completion)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Gallery of pmy's application
 
 Template is [here](https://github.com/relastle/pmy/wiki/Gallery-template).
@@ -41,6 +54,49 @@ using https://github.com/Valodim/zsh-capture-completion is very reasonable.
       {
         "tag": "",
         "stmt": "capture.zsh '<body> -' | sed 's/\r//g'",
+        "after": "awk '{print $1}'"
+      }
+    ],
+    "bufferLeft": "<body> ",
+    "bufferRight": "[]"
+  }
+]
+```
+
+## Most command completion using [zsh-capture-completion](https://github.com/Valodim/zsh-capture-completion)
+
+Like git example above, by using zsh-capture-completion,
+you can complete using fzf using zsh completion candidates in almost all situations
+
+### GIF (demonstration)
+
+![all](./images/pmy_all_cmd_demo.gif)
+
+### Requirements
+
+-  `capture.zsh` executable in your `$PATH`
+
+
+### JSON rule
+
+```json
+[
+  {
+    "regexpLeft": "^(?P<body>.*?) $",
+    "cmdGroups": [
+      {
+        "stmt": "capture.zsh '<body> ' | tr -d '\\r'",
+        "after": "awk '{print $1}'"
+      }
+    ],
+    "bufferLeft": "<body> ",
+    "bufferRight": "[]"
+  },
+  {
+    "regexpLeft": "^(?P<body>.*?) -{1,2}$",
+    "cmdGroups": [
+      {
+        "stmt": "capture.zsh '<body> -' | tr -d '\\r'",
         "after": "awk '{print $1}'"
       }
     ],
