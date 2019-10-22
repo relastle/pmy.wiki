@@ -36,20 +36,7 @@ using https://github.com/Valodim/zsh-capture-completion is very reasonable.
 ```json
 [
   {
-    "regexpLeft": "(?P<body>^git.*) $",
-    "cmdGroups": [
-      {
-        "tag": "",
-        "stmt": "capture.zsh '<body> ' | sed 's/\r//g'",
-        "after": "awk '{print $1}'"
-      }
-    ],
-    "fuzzyFinderCmd": "fzf -0 -1 --ansi -n 1",
-    "bufferLeft": "<body> ",
-    "bufferRight": "[]"
-  },
-  {
-    "regexpLeft": "(?P<body>^git.*) -{1,2}$",
+    "regexpLeft": "(?P<body>^git.*) -{1,2}(?P<query>[^\\s]*)$",
     "cmdGroups": [
       {
         "tag": "",
@@ -57,6 +44,20 @@ using https://github.com/Valodim/zsh-capture-completion is very reasonable.
         "after": "awk '{print $1}'"
       }
     ],
+    "fuzzyFinderCmd": "fzf -0 -1 --ansi -n 1 -q '<query>'",
+    "bufferLeft": "<body> ",
+    "bufferRight": "[]"
+  },
+  {
+    "regexpLeft": "(?P<body>^git.*) (?P<query>[^\\s]*)$",
+    "cmdGroups": [
+      {
+        "tag": "",
+        "stmt": "capture.zsh '<body> ' | sed 's/\r//g' | grep --color=always '<query>'",
+        "after": "awk '{print $1}'"
+      }
+    ],
+    "fuzzyFinderCmd": "fzf -0 -1 --ansi -n 1 -q '<query>'",
     "bufferLeft": "<body> ",
     "bufferRight": "[]"
   }
@@ -67,6 +68,10 @@ using https://github.com/Valodim/zsh-capture-completion is very reasonable.
 
 Like git example above, by using zsh-capture-completion,
 you can complete using fzf using zsh completion candidates in almost all situations
+
+NOTE: Using such widely matched regular expression rule might break other settings.
+So it is recommended to write it to bottom of rules(low priority) or use command-specific rules described above (git example).
+
 
 ### GIF (demonstration)
 
@@ -82,27 +87,31 @@ you can complete using fzf using zsh completion candidates in almost all situati
 ```json
 [
   {
-    "regexpLeft": "^(?P<body>.*?) $",
+    "regexpLeft": "(?P<body>.*) -{1,2}(?P<query>[^\\s]*)$",
     "cmdGroups": [
       {
-        "stmt": "capture.zsh '<body> ' | tr -d '\\r'",
+        "tag": "",
+        "stmt": "capture.zsh '<body> -' | sed 's/\r//g'",
         "after": "awk '{print $1}'"
       }
     ],
+    "fuzzyFinderCmd": "fzf -0 -1 --ansi -n 1 -q '<query>'",
     "bufferLeft": "<body> ",
     "bufferRight": "[]"
   },
   {
-    "regexpLeft": "^(?P<body>.*?) -{1,2}$",
+    "regexpLeft": "(?P<body>.*) (?P<query>[^\\s]*)$",
     "cmdGroups": [
       {
-        "stmt": "capture.zsh '<body> -' | tr -d '\\r'",
+        "tag": "",
+        "stmt": "capture.zsh '<body> ' | sed 's/\r//g' | grep --color=always '<query>'",
         "after": "awk '{print $1}'"
       }
     ],
+    "fuzzyFinderCmd": "fzf -0 -1 --ansi -n 1 -q '<query>'",
     "bufferLeft": "<body> ",
     "bufferRight": "[]"
-  }
+  },
 ]
 ```
 
